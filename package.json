@@ -1,0 +1,11 @@
+{
+  "name": "digital-business-card-generator",
+  "version": "1.0.0",
+  "description": "Premium AI-Powered Digital Business Card Generator with Stripe/Linear-like design aesthetics.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y http-server -p 3000",
+    "dev": "npx -y http-server -p 3000"
+  },
+  "dependencies": {}
+}

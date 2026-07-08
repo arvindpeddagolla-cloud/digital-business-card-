@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigitalCard | Premium AI-Powered Business Card Generator</title>
+  <meta name="description" content="Design, customize, and share premium digital business cards. Features 20+ templates, 3D interactive previews, AI tools, custom QR codes, and high-res print exports.">
+  
+  <!-- Preload & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Library Scripts (CDNs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dark-theme" id="app-body">
+
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="main-header">
+    <div class="nav-container">
+      <div class="logo" id="btn-logo-home">
+        <div class="logo-icon"></div>
+        <span>DigitalCard</span>
+      </div>
+      <nav class="main-nav">
+        <a href="#features-section">Features</a>
+        <a href="#templates-section">Templates</a>
+        <a href="#pricing-section">Pricing</a>
+        <a href="#faq-section">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="theme-toggle-nav" aria-label="Toggle theme">
+          <i data-lucide="sun"></i>
+        </button>
+        <button class="btn btn-secondary" id="btn-login-header">Sign In</button>
+        <button class="btn btn-primary btn-ripple" id="btn-launch-app">Create Your Card</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+  <main class="view-landing" id="view-landing">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-bg-gradients">
+        <div class="gradient-sphere blob-1"></div>
+        <div class="gradient-sphere blob-2"></div>
+      </div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="badge">AI-Powered Creator 2.0</span>
+          <h1>The Digital Business Card for the <span>Next Generation</span></h1>
+          <p>Create stunning, interactive digital business cards in minutes. Custom layouts, instant QR codes, 3D tilt effects, and smart analytics designed for modern professionals.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary btn-lg btn-ripple" id="btn-hero-start">Start Building Free</button>
+            <a href="#templates-section" class="btn btn-secondary btn-lg">Explore Templates</a>
+          </div>
+          <div class="hero-keyboard-hint">
+            <span>Press <kbd>Ctrl</kbd> + <kbd>E</kbd> to open editor anytime</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-cards-wrapper">
+            <!-- Card Front Mockup -->
+            <div class="mockup-card card-front-mockup interactive-tilt">
+              <div class="mockup-header">
+                <div class="mockup-logo">DC</div>
+                <div class="mockup-badge">PRO</div>
+              </div>
+              <div class="mockup-body">
+                <h3>Sarah Jenkins</h3>
+                <p class="designation">Lead Product Designer</p>
+                <p class="company">Stripe Inc.</p>
+              </div>
+              <div class="mockup-footer">
+                <div class="mockup-socials">
+                  <span>in</span><span>gh</span><span>tw</span>
+                </div>
+              </div>
+            </div>
+            <!-- Card Back Mockup -->
+            <div class="mockup-card card-back-mockup interactive-tilt">
+              <div class="mockup-qr-area">
+                <div class="mockup-qr"></div>
+                <span class="qr-label">Scan to connect</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container stats-container">
+        <div class="stat-item">
+          <h2>150K+</h2>
+          <p>Cards Created</p>
+        </div>
+        <div class="stat-item">
+          <h2>99.9%</h2>
+          <p>Uptime SLA</p>
+        </div>
+        <div class="stat-item">
+          <h2>4.9/5</h2>
+          <p>User Rating</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features-section" class="features-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Features</span>
+          <h2>Designed to make a statement</h2>
+          <p>Packed with state-of-the-art features that elevate your professional identity.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="sparkles"></i></div>
+            <h3>AI Bio & Color Suggester</h3>
+            <p>Generate professional resumes and balanced, high-contrast, premium color schemes in seconds using AI assistance.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="palette"></i></div>
+            <h3>20+ Premium Templates</h3>
+            <p>From minimal executive to cyberpunk neon. Swap templates instantly without losing your profile information.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="qr-code"></i></div>
+            <h3>Custom Dynamic QR</h3>
+            <p>Change your QR color, embed your logo, round the corners, and link to websites, portfolios, or contact cards.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="eye"></i></div>
+            <h3>3D Interactive Previews</h3>
+            <p>Interact with your front and back card layouts. Tilt and flip them in 3D to see details from every angle.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="download"></i></div>
+            <h3>High-Res Print Exports</h3>
+            <p>Download your finished product in premium vector SVG, high-resolution PNG/JPEG, or vector print-ready PDF formats.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="users"></i></div>
+            <h3>Multiple Profiles</h3>
+            <p>Save multiple custom cards in local storage. Duplicate templates, keep favorites, and draft version histories.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Templates Showcase Section -->
+    <section id="templates-section" class="templates-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Templates</span>
+          <h2>Explore 20 Premium Styles</h2>
+          <p>Crafted to suit any industry, aesthetic, or personal brand.</p>
+        </div>
+        
+        <!-- Live Template Filter / Search in Carousel -->
+        <div class="carousel-filter-bar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="landing-template-search" placeholder="Search templates (e.g., Cyberpunk, Luxury)...">
+          </div>
+          <div class="filter-pills" id="landing-filter-pills">
+            <button class="pill active" data-filter="all">All</button>
+            <button class="pill" data-filter="professional">Professional</button>
+            <button class="pill" data-filter="creative">Creative</button>
+            <button class="pill" data-filter="tech">Tech</button>
+          </div>
+        </div>
+
+        <div class="templates-carousel-wrapper">
+          <button class="carousel-nav prev" id="carousel-prev" aria-label="Previous template"><i data-lucide="chevron-left"></i></button>
+          <div class="templates-carousel" id="templates-carousel">
+            <!-- Populated dynamically via script -->
+          </div>
+          <button class="carousel-nav next" id="carousel-next" aria-label="Next template"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Testimonials</span>
+          <h2>Loved by creators & executives</h2>
+          <p>See how leaders use DigitalCard to share their contact information.</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"The 3D preview felt so real, and being able to extract brand colors from my startup logo automatically saved me so much time."</p>
+            <div class="testimonial-author">
+              <div class="avatar tm-1"></div>
+              <div>
+                <h4>Marcus Vance</h4>
+                <p>CTO, Nexus Dynamics</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"I printed my corporate card using the high-resolution vector PDF export. The print shop was amazed by the precision."</p>
+            <div class="testimonial-author">
+              <div class="avatar tm-2"></div>
+              <div>
+                <h4>Elena Rostova</h4>
+                <p>Principal Architect, Studio Bauhaus</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"The Glassmorphism template looks stunning on mobile devices. I love that users can save me as a contact instantly."</p>
+            <div class="testimonial-author">
+              <div class="avatar tm-3"></div>
+              <div>
+                <h4>Devon Harris</h4>
+                <p>Creative Director, Vibe Studio</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing-section" class="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Pricing</span>
+          <h2>Simple, transparent plans</h2>
+          <p>Choose the level that fits your professional networking needs.</p>
+        </div>
+        <div class="pricing-grid">
+          <!-- Free Card -->
+          <div class="pricing-card">
+            <h3>Free</h3>
+            <div class="price">$0<span>/forever</span></div>
+            <p>Perfect for trying out our premium editor features.</p>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i> 3 Standard Templates</li>
+              <li><i data-lucide="check"></i> Standard QR Code</li>
+              <li><i data-lucide="check"></i> Live 2D Previews</li>
+              <li><i data-lucide="check"></i> PNG Download</li>
+            </ul>
+            <button class="btn btn-secondary w-100 btn-landing-pricing" data-plan="free">Start Building</button>
+          </div>
+          <!-- Pro Card -->
+          <div class="pricing-card premium">
+            <div class="popular-ribbon">Most Popular</div>
+            <h3>Pro</h3>
+            <div class="price">$12<span>/month</span></div>
+            <p>Complete control for professional creators and builders.</p>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i> All 20 Premium Templates</li>
+              <li><i data-lucide="check"></i> Custom QR (Color, Logo, Rounded)</li>
+              <li><i data-lucide="check"></i> 3D Rotation Previews</li>
+              <li><i data-lucide="check"></i> PNG, JPEG, SVG, & PDF Exports</li>
+              <li><i data-lucide="check"></i> AI Bio & Color Palette Extractor</li>
+              <li><i data-lucide="check"></i> Multiple Profile Storage</li>
+            </ul>
+            <button class="btn btn-primary w-100 btn-landing-pricing" data-plan="pro">Upgrade to Pro</button>
+          </div>
+          <!-- Enterprise Card -->
+          <div class="pricing-card">
+            <h3>Enterprise</h3>
+            <div class="price">Custom</div>
+            <p>Unified digital cards for your entire global team.</p>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i> Centralized Team Dashboard</li>
+              <li><i data-lucide="check"></i> Custom Domain Integrations</li>
+              <li><i data-lucide="check"></i> Brand Guidelines Lock</li>
+              <li><i data-lucide="check"></i> CSV Import/Export Support</li>
+              <li><i data-lucide="check"></i> 24/7 Priority Support Desk</li>
+            </ul>
+            <button class="btn btn-secondary w-100 btn-landing-pricing" data-plan="enterprise">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq-section" class="faq-section">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-badge">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Got questions? We've got answers to help you get started.</p>
+        </div>
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What is a Digital Business Card?</span>
+              <i data-lucide="plus"></i>
+            </button>
+            <div class="faq-answer">
+              <p>A digital business card is a modern, eco-friendly way to share your contact information. Users can scan your QR code or click your card link to immediately view your details, social profiles, and save you directly into their phone contacts list without manual entry.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can I customize the templates?</span>
+              <i data-lucide="plus"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, absolutely! You can customize colors, gradients, background images, shadows, borders, typography, alignments, and toggle specific social media profiles on or off in the editor.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How do the AI Bio and Color extractors work?</span>
+              <i data-lucide="plus"></i>
+            </button>
+            <div class="faq-answer">
+              <p>When you upload a logo, the generator scans its color pixels to extract the base brand color palette. The AI Bio suggestion tool uses professional templates based on your role, company, and skills to construct a beautiful bio for your card automatically.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Does this support offline usage?</span>
+              <i data-lucide="plus"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Once you download your card as a PNG/PDF or save your QR code, you can print them on physical paper or display them offline. Your contacts can still scan the QR code to pull up your saved links and vCard data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container cta-container">
+        <h2>Ready to upgrade your network?</h2>
+        <p>Join thousands of professionals presenting their best self in digital formats.</p>
+        <button class="btn btn-primary btn-lg btn-ripple" id="btn-cta-launch">Build Your Card Now</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: APP WORKSPACE ==================== -->
+  <main class="view-app hidden" id="view-app">
+    <!-- Top Control Bar -->
+    <section class="app-topbar">
+      <div class="topbar-left">
+        <button class="btn btn-icon-only" id="btn-back-to-home" title="Back to Home">
+          <i data-lucide="arrow-left"></i>
+        </button>
+        <span class="separator">|</span>
+        <div class="card-manager-dropdown">
+          <select id="active-card-selector" aria-label="Select active card">
+            <!-- Populated dynamically via JS -->
+          </select>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-rename-card" title="Rename active card">Rename</button>
+        <button class="btn btn-secondary btn-sm" id="btn-duplicate-card" title="Duplicate active card">Duplicate</button>
+        <button class="btn btn-danger btn-sm" id="btn-delete-card" title="Delete active card">Delete</button>
+        <button class="btn btn-secondary btn-sm" id="btn-reset-card" title="Reset current card inputs to empty template">Reset Details</button>
+      </div>
+      
+      <div class="topbar-center">
+        <div class="undo-redo-controls">
+          <button class="btn btn-icon-only" id="btn-undo" title="Undo (Ctrl+Z)" disabled>
+            <i data-lucide="undo-2"></i>
+          </button>
+          <button class="btn btn-icon-only" id="btn-redo" title="Redo (Ctrl+Y)" disabled>
+            <i data-lucide="redo-2"></i>
+          </button>
+        </div>
+        <div class="completion-meter">
+          <span class="label">Profile Completion:</span>
+          <div class="meter-track">
+            <div class="meter-fill" id="profile-completion-bar" style="width: 0%;"></div>
+          </div>
+          <span class="value" id="profile-completion-text">0%</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="score-badge" id="card-score-badge" title="Design and validation score based on input completeness & typography">
+          Score: --
+        </div>
+        <span class="separator">|</span>
+        <button class="btn btn-secondary btn-sm" id="btn-random-card" title="Generate random card layout">
+          <i data-lucide="shuffle"></i> Randomize
+        </button>
+        <button class="theme-toggle-btn" id="theme-toggle-app" title="Switch Theme (Light/Dark/Auto)">
+          <i data-lucide="sun"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Workspace Area -->
+    <div class="app-workspace-body">
+      <!-- Left Sidebar Tabs -->
+      <aside class="app-sidebar">
+        <div class="sidebar-tab active" data-tab="tab-info" title="User Info">
+          <i data-lucide="user"></i>
+          <span>Info</span>
+        </div>
+        <div class="sidebar-tab" data-tab="tab-socials" title="Social Links">
+          <i data-lucide="share-2"></i>
+          <span>Socials</span>
+        </div>
+        <div class="sidebar-tab" data-tab="tab-templates" title="Choose Template">
+          <i data-lucide="layout"></i>
+          <span>Templates</span>
+        </div>
+        <div class="sidebar-tab" data-tab="tab-design" title="Card Design Customizer">
+          <i data-lucide="sliders"></i>
+          <span>Design</span>
+        </div>
+        <div class="sidebar-tab" data-tab="tab-qr" title="QR Code Options">
+          <i data-lucide="qr-code"></i>
+          <span>QR Code</span>
+        </div>
+        <div class="sidebar-tab" data-tab="tab-premium" title="Premium & AI Features">
+          <i data-lucide="sparkles"></i>
+          <span>Premium AI</span>
+        </div>
+        
+        <div class="sidebar-bottom">
+          <button class="btn btn-icon-only" id="btn-keyboard-shortcuts" title="Keyboard Shortcuts">
+            <i data-lucide="keyboard"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Center Form Panels (Scrollable) -->
+      <div class="app-editor-panel">
+        <!-- TAB 1: USER INFO -->
+        <div class="editor-tab-content active" id="tab-info">
+          <h2>User Information</h2>
+          <p class="tab-subtitle">Enter your professional details to populate your card.</p>
+          
+          <div class="accordion-group">
+            <!-- Accordion: Profile Media -->
+            <div class="accordion-item open">
+              <button class="accordion-header">
+                <span>Media Uploads (Profile, Logo, Signature)</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="accordion-body">
+                <div class="upload-grid">
+                  <!-- Profile Pic -->
+                  <div class="upload-box-wrapper">
+                    <label>Profile Photo</label>
+                    <div class="upload-dropzone" id="dropzone-profile">
+                      <input type="file" id="input-profile-file" accept="image/*" class="file-hidden">
+                      <div class="dropzone-placeholder">
+                        <i data-lucide="camera"></i>
+                        <span>Upload Photo</span>
+                      </div>
+                      <img id="img-profile-preview" src="" alt="Profile preview" class="hidden">
+                    </div>
+                    <div class="upload-controls hidden" id="controls-profile">
+                      <button class="btn btn-xs" id="btn-crop-profile">Crop / Position</button>
+                      <button class="btn btn-xs btn-danger" id="btn-remove-profile">Remove</button>
+                    </div>
+                  </div>
+
+                  <!-- Logo -->
+                  <div class="upload-box-wrapper">
+                    <label>Company Logo</label>
+                    <div class="upload-dropzone" id="dropzone-logo">
+                      <input type="file" id="input-logo-file" accept="image/*" class="file-hidden">
+                      <div class="dropzone-placeholder">
+                        <i data-lucide="briefcase"></i>
+                        <span>Upload Logo</span>
+                      </div>
+                      <img id="img-logo-preview" src="" alt="Logo preview" class="hidden">
+                    </div>
+                    <div class="upload-controls hidden" id="controls-logo">
+                      <button class="btn btn-xs" id="btn-extract-brand" title="Extract brand color palette">Extract Colors</button>
+                      <button class="btn btn-xs btn-danger" id="btn-remove-logo">Remove</button>
+                    </div>
+                  </div>
+
+                  <!-- Signature -->
+                  <div class="upload-box-wrapper">
+                    <label>E-Signature</label>
+                    <div class="upload-dropzone" id="dropzone-signature">
+                      <input type="file" id="input-signature-file" accept="image/*" class="file-hidden">
+                      <div class="dropzone-placeholder" id="signature-placeholder">
+                        <i data-lucide="pen-tool"></i>
+                        <span>Upload or Draw</span>
+                      </div>
+                      <img id="img-signature-preview" src="" alt="Signature preview" class="hidden">
+                    </div>
+                    <div class="upload-controls" id="controls-signature">
+                      <button class="btn btn-xs" id="btn-draw-signature" type="button">Draw</button>
+                      <button class="btn btn-xs btn-danger hidden" id="btn-remove-signature">Remove</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion: Core Details -->
+            <div class="accordion-item open">
+              <button class="accordion-header">
+                <span>Personal & Company Details</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="accordion-body form-grid">
+                <div class="form-group">
+                  <label for="field-fullName">Full Name *</label>
+                  <input type="text" id="field-fullName" placeholder="Sarah Jenkins" required>
+                </div>
+                <div class="form-group">
+                  <label for="field-designation">Designation *</label>
+                  <input type="text" id="field-designation" placeholder="Lead Product Designer" required>
+                </div>
+                <div class="form-group">
+                  <label for="field-companyName">Company Name</label>
+                  <input type="text" id="field-companyName" placeholder="Stripe Inc.">
+                </div>
+                <div class="form-group">
+                  <label for="field-department">Department</label>
+                  <input type="text" id="field-department" placeholder="Growth Design Team">
+                </div>
+                <div class="form-group span-2">
+                  <label for="field-bio">Bio / Headline</label>
+                  <textarea id="field-bio" rows="3" placeholder="Crafting visual design systems and interactive interfaces for global financial software."></textarea>
+                  <div class="textarea-actions">
+                    <button class="btn btn-xs btn-secondary" id="btn-suggest-bio">AI Bio Suggestion</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion: Contact Information -->
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span>Contact Channels</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="accordion-body form-grid">
+                <div class="form-group">
+                  <label for="field-email">Email Address *</label>
+                  <input type="email" id="field-email" placeholder="sarah.j@stripe.com">
+                </div>
+                <div class="form-group">
+                  <label for="field-mobile">Mobile Number</label>
+                  <input type="tel" id="field-mobile" placeholder="+1 (555) 234-5678">
+                </div>
+                <div class="form-group">
+                  <label for="field-whatsapp">WhatsApp Number</label>
+                  <input type="tel" id="field-whatsapp" placeholder="+1 (555) 234-5678">
+                </div>
+                <div class="form-group">
+                  <label for="field-officePhone">Office Phone</label>
+                  <input type="tel" id="field-officePhone" placeholder="+1 (555) 900-1122">
+                </div>
+                <div class="form-group">
+                  <label for="field-website">Website URL</label>
+                  <input type="url" id="field-website" placeholder="https://stripe.com">
+                </div>
+                <div class="form-group">
+                  <label for="field-portfolio">Portfolio URL</label>
+                  <input type="url" id="field-portfolio" placeholder="https://dribbble.com/sarahj">
+                </div>
+                <div class="form-group span-2">
+                  <label for="field-address">Office / Business Address</label>
+                  <input type="text" id="field-address" placeholder="510 Townsend St, San Francisco, CA 94103">
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion: Skills, Languages & Experience -->
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span>Skills, Languages & Experience</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="accordion-body form-grid">
+                <div class="form-group span-2">
+                  <label>Professional Skills (Comma separated or enter)</label>
+                  <div class="tag-input-container">
+                    <div class="tag-list" id="skills-tag-list"></div>
+                    <input type="text" id="input-skills" placeholder="UI Design, Design Systems, CSS...">
+                  </div>
+                </div>
+                <div class="form-group span-2">
+                  <label>Languages Spoken (Comma separated or enter)</label>
+                  <div class="tag-input-container">
+                    <div class="tag-list" id="languages-tag-list"></div>
+                    <input type="text" id="input-languages" placeholder="English, Spanish, French...">
+                  </div>
+                </div>
+                
+                <!-- Dynamic Experience Fields -->
+                <div class="form-group span-2">
+                  <div class="header-with-action">
+                    <label>Work Experience Timeline</label>
+                    <button class="btn btn-xs" id="btn-add-experience">+ Add Role</button>
+                  </div>
+                  <div class="experience-list-container" id="experience-list-container">
+                    <!-- Added experience elements go here -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SOCIAL LINKS -->
+        <div class="editor-tab-content" id="tab-socials">
+          <h2>Social Media Connections</h2>
+          <p class="tab-subtitle">Enable, order, and customize links to your profiles.</p>
+          
+          <div class="socials-list" id="socials-manager-list">
+            <!-- Generated dynamically in JS to allow simple toggle, ordering, and state saving -->
+          </div>
+        </div>
+
+        <!-- TAB 3: TEMPLATES -->
+        <div class="editor-tab-content" id="tab-templates">
+          <h2>Choose a Premium Template</h2>
+          <p class="tab-subtitle">Select from our 20 design layouts. Your data automatically adapts.</p>
+          
+          <div class="template-search-bar">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="app-template-search" placeholder="Search 20 templates...">
+            </div>
+            <div class="favorite-toggle-filter">
+              <button class="btn btn-secondary btn-sm" id="btn-filter-favorites-templates" title="Show only favorites">
+                <i data-lucide="star"></i> Favorites
+              </button>
+            </div>
+          </div>
+
+          <div class="templates-grid-workspace" id="app-templates-grid">
+            <!-- 20 templates rendered dynamically here -->
+          </div>
+        </div>
+
+        <!-- TAB 4: CARD DESIGN CUSTOMIZER -->
+        <div class="editor-tab-content" id="tab-design">
+          <h2>Visual Style Customization</h2>
+          <p class="tab-subtitle">Adjust layout dimensions, glassmorphism, fonts, and borders.</p>
+
+          <div class="accordion-group">
+            <!-- Design: Colors & Background -->
+            <div class="accordion-item open">
+              <button class="accordion-header">
+                <span>Color Systems & Backgrounds</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="accordion-body form-grid">
+                <div class="form-group span-2">
+                  <label>Background Fill Type</label>
+                  <div class="segmented-control" id="ctrl-bg-type">
+                    <button class="control-btn active" data-val="solid">Solid</button>
+                    <button class="control-btn" data-val="gradient">Gradient</button>
+                    <button class="control-btn" data-val="image">Image</button>
+                  </div>
+                </div>
+
+                <div class="form-group" id="group-solid-color">
+                  <label for="design-bgColor">Background Color</label>
+                  <div class="color-picker-input-wrapper">
+                    <input type="color" id="design-bgColor" value="#18181b">
+                    <input type="text" id="design-bgColor-text" value="#18181b">
+                  </div>
+                </div>
+
+                <div class="form-group span-2 hidden" id="group-gradient-settings">
+                  <label>Gradient Settings</label>
+                  <div class="gradient-inputs">
+                    <div class="color-picker-input-wrapper">
+                      <input type="color" id="design-gradColor1" value="#3b82f6">
+                      <input type="text" id="design-gradColor1-text" value="#3b82f6">
+                    </div>
+                    <div class="color-picker-input-wrapper">
+                      <input type="color" id="design-gradColor2" value="#8b5cf6">
+                      <input type="text" id="design-gradColor2-text" value="#8b5cf6">
+                    </div>
+                    <div class="angle-input">
+                      <label for="design-gradAngle" class="sr-only">Angle</label>
+                      <input type="number" id="design-gradAngle" value="135" min="0" max="360" title="Gradient Angle (degrees)">
+                      <span>deg</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group span-2 hidden" id="group-bg-image-settings">
+                  <label for="design-bgImage">Custom Background Image URL</label>
+                  <input type="url" id="design-bgImage" placeholder="https://images.unsplash.com/photo-...">
+                </div>
+
+                <div class="form-group span-2">
+                  <label>Recent Colors</label>
+                  <div class="recent-colors-palette" id="recent-colors-list">
+                    <!-- Populated dynamically via JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Design: Card Geometry & Layout -->
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span>Geometry, Borders & Opacity</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="accordion-body form-grid">
+                <div class="form-group">
+                  <label for="design-cardShape">Orientation</label>
+                  <select id="design-cardShape">
+                    <option value="horizontal">Horizontal (Standard)</option>
+                    <option value="vertical">Vertical (Tall)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="design-borderRadius">Rounded Corners</label>
+                  <div class="range-slider">
+                    <input type="range" id="design-borderRadius" min="0" max="40" value="16">
+                    <span class="range-val" id="val-borderRadius">16px</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="design-borderThickness">Border Thickness</label>
+                  <div class="range-slider">
+                    <input type="range" id="design-borderThickness" min="0" max="8" value="1">
+                    <span class="range-val" id="val-borderThickness">1px</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="design-borderStyle">Border Style</label>
+                  <select id="design-borderStyle">
+                    <option value="solid">Solid</option>
+                    <option value="dashed">Dashed</option>
+                    <option value="dotted">Dotted</option>
+                    <option value="double">Double</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="design-borderColor">Border Color</label>
+                  <div class="color-picker-input-wrapper">
+                    <input type="color" id="design-borderColor" value="#27272a">
+                    <input type="text" id="design-borderColor-text" value="#27272a">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="design-cardOpacity">Opacity</label>
+                  <div class="range-slider">
+                    <input type="range" id="design-cardOpacity" min="10" max="100" value="100">
+                    <span class="range-val" id="val-cardOpacity">100%</span>
+                  </div>
+                </div>
+                <div class="form-group span-2">
+                  <div class="toggle-control-row">
+                    <div>
+                      <span class="toggle-title">Glassmorphism Frosted Effect</span>
+                      <p class="toggle-desc">Applies backdrop filters for modern translucent texture.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="design-glassEffect" checked>
+                      <span class="slider-toggle"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group" id="group-glass-blur">
+                  <label for="design-glassBlur">Backdrop Blur Strength</label>
+                  <div class="range-slider">
+                    <input type="range" id="design-glassBlur" min="0" max="30" value="16">
+                    <span class="range-val" id="val-glassBlur">16px</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="design-shadowStrength">Shadow Blur</label>
+                  <div class="range-slider">
+                    <input type="range" id="design-shadowStrength" min="0" max="50" value="20">
+                    <span class="range-val" id="val-shadowStrength">20px</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Design: Typography & Spacing -->
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span>Typography, Alignment & Spacing</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="accordion-body form-grid">
+                <div class="form-group">
+                  <label for="design-fontFamily">Font Family</label>
+                  <select id="design-fontFamily">
+                    <option value="Outfit">Outfit (Default SaaS)</option>
+                    <option value="Inter">Inter (Clean UI)</option>
+                    <option value="Playfair Display">Playfair Display (Luxury)</option>
+                    <option value="Space Grotesk">Space Grotesk (Tech)</option>
+                    <option value="Syne">Syne (Creative)</option>
+                    <option value="JetBrains Mono">JetBrains Mono (Developer)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="design-alignment">Content Alignment</label>
+                  <select id="design-alignment">
+                    <option value="left">Left Aligned</option>
+                    <option value="center">Centered</option>
+                    <option value="right">Right Aligned</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="design-fontSize">Font Size Factor</label>
+                  <div class="range-slider">
+                    <input type="range" id="design-fontSize" min="80" max="130" value="100">
+                    <span class="range-val" id="val-fontSize">100%</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="design-fontWeight">Font Weight Base</label>
+                  <select id="design-fontWeight">
+                    <option value="300">Light (300)</option>
+                    <option value="400" selected>Regular (400)</option>
+                    <option value="500">Medium (500)</option>
+                    <option value="600">Semi-Bold (600)</option>
+                    <option value="700">Bold (700)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="design-letterSpacing">Letter Spacing</label>
+                  <div class="range-slider">
+                    <input type="range" id="design-letterSpacing" min="-2" max="10" value="0">
+                    <span class="range-val" id="val-letterSpacing">0px</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="design-cardPadding">Card Inner Padding</label>
+                  <div class="range-slider">
+                    <input type="range" id="design-cardPadding" min="12" max="48" value="24">
+                    <span class="range-val" id="val-cardPadding">24px</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: QR CODE PANEL -->
+        <div class="editor-tab-content" id="tab-qr">
+          <h2>Dynamic QR Code Settings</h2>
+          <p class="tab-subtitle">Embed custom QR codes inside your card back or download separately.</p>
+
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label for="qr-target-action">QR Code Redirect Link</label>
+              <select id="qr-target-action">
+                <option value="website">Personal Website URL</option>
+                <option value="portfolio">Portfolio URL</option>
+                <option value="vcard">Dynamic vCard Profile</option>
+                <option value="whatsapp">WhatsApp Direct Chat</option>
+                <option value="linkedin">LinkedIn Profile URL</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="qr-fg-color">QR Code Color</label>
+              <div class="color-picker-input-wrapper">
+                <input type="color" id="qr-fg-color" value="#000000">
+                <input type="text" id="qr-fg-color-text" value="#000000">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="qr-bg-color">QR Background Color</label>
+              <div class="color-picker-input-wrapper">
+                <input type="color" id="qr-bg-color" value="#ffffff">
+                <input type="text" id="qr-bg-color-text" value="#ffffff">
+              </div>
+            </div>
+
+            <div class="form-group span-2">
+              <div class="toggle-control-row">
+                <div>
+                  <span class="toggle-title">Embed Profile Photo in QR</span>
+                  <p class="toggle-desc">Adds a central logo/photo to the QR code layout.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="qr-embed-logo" checked>
+                  <span class="slider-toggle"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group span-2">
+              <div class="toggle-control-row">
+                <div>
+                  <span class="toggle-title">Rounded QR Modules</span>
+                  <p class="toggle-desc">Softens the edges of the QR modules for a modern feel.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="qr-rounded" checked>
+                  <span class="slider-toggle"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="qr-size">QR Code Output Size</label>
+              <div class="range-slider">
+                <input type="range" id="qr-size" min="100" max="500" value="200">
+                <span class="range-val" id="val-qrSize">200px</span>
+              </div>
+            </div>
+
+            <!-- Independent QR Preview -->
+            <div class="qr-render-area span-2">
+              <div class="qr-canvas-holder">
+                <canvas id="qr-canvas-full" width="200" height="200"></canvas>
+              </div>
+              <div class="qr-download-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-download-qr-png">Download QR (PNG)</button>
+                <button class="btn btn-secondary btn-sm" id="btn-copy-qr-code">Copy QR Image</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: PREMIUM & AI TOOLS -->
+        <div class="editor-tab-content" id="tab-premium">
+          <h2>Extra Premium Features</h2>
+          <p class="tab-subtitle">Leverage advanced automation tools to optimize your card layout.</p>
+
+          <div class="premium-tools-grid">
+            <!-- Tool: Color Suggestions -->
+            <div class="premium-tool-card">
+              <div class="tool-meta">
+                <i data-lucide="palette"></i>
+                <div>
+                  <h3>AI Professional Color Suggestions</h3>
+                  <p>Incorporate harmonized palettes targeting specific styles.</p>
+                </div>
+              </div>
+              <div class="palette-suggester-group">
+                <button class="btn btn-secondary btn-sm btn-apply-palette" data-palette="linear">Linear Purple</button>
+                <button class="btn btn-secondary btn-sm btn-apply-palette" data-palette="stripe">Stripe Slate</button>
+                <button class="btn btn-secondary btn-sm btn-apply-palette" data-palette="cyber">Neon Grid</button>
+                <button class="btn btn-secondary btn-sm btn-apply-palette" data-palette="luxury">Royal Gold</button>
+                <button class="btn btn-secondary btn-sm btn-apply-palette" data-palette="nordic">Nordic Frost</button>
+              </div>
+            </div>
+
+            <!-- Tool: Contrast Checker -->
+            <div class="premium-tool-card">
+              <div class="tool-meta">
+                <i data-lucide="shield-alert"></i>
+                <div>
+                  <h3>WCAG Live Contrast Checker</h3>
+                  <p>Analyzes foreground text contrast against custom card background.</p>
+                </div>
+              </div>
+              <div class="contrast-checker-details">
+                <div class="contrast-score" id="contrast-ratio-val">Contrast Ratio: 4.5:1</div>
+                <div class="contrast-pass-badge pass" id="contrast-status-badge">AAA PASS</div>
+              </div>
+            </div>
+
+            <!-- Tool: Estimations -->
+            <div class="premium-tool-card">
+              <div class="tool-meta">
+                <i data-lucide="printer"></i>
+                <div>
+                  <h3>Print Quality Indicator</h3>
+                  <p>Estimates resolution sufficiency based on uploads and geometry.</p>
+                </div>
+              </div>
+              <div class="print-indicator-area">
+                <div class="print-status-label" id="print-quality-label">DPI: Excellent (300 DPI)</div>
+                <p class="print-quality-desc">Ready for high-quality cardstock printing.</p>
+              </div>
+            </div>
+
+            <!-- Tool: JSON Backup -->
+            <div class="premium-tool-card">
+              <div class="tool-meta">
+                <i data-lucide="database"></i>
+                <div>
+                  <h3>Export/Import Complete Profile</h3>
+                  <p>Save your configuration to a portable JSON file or upload one.</p>
+                </div>
+              </div>
+              <div class="json-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-export-profile-json">Export Profile JSON</button>
+                <button class="btn btn-secondary btn-sm" id="btn-trigger-import-json">Import Profile JSON</button>
+                <input type="file" id="input-import-json" accept=".json" class="hidden">
+              </div>
+            </div>
+            
+            <!-- Tool: Version History -->
+            <div class="premium-tool-card">
+              <div class="tool-meta">
+                <i data-lucide="history"></i>
+                <div>
+                  <h3>Local Version History</h3>
+                  <p>Select drafts from your current active session.</p>
+                </div>
+              </div>
+              <div class="version-history-list" id="version-history-container">
+                <!-- Dynamically populated session steps -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Preview Area -->
+      <div class="app-preview-panel">
+        <div class="preview-panel-header">
+          <div class="segmented-control" id="ctrl-preview-side">
+            <button class="control-btn active" data-val="front">Front Card</button>
+            <button class="control-btn" data-val="back">Back Card</button>
+          </div>
+          <div class="preview-actions-group">
+            <button class="btn btn-icon-only" id="btn-rotate-3d" title="Enable Mouse 3D Tilt Hover">
+              <i data-lucide="rotate-3d"></i>
+            </button>
+            <button class="btn btn-icon-only" id="btn-zoom-card" title="Zoom Card Preview">
+              <i data-lucide="zoom-in"></i>
+            </button>
+            <button class="btn btn-icon-only" id="btn-fullscreen-card" title="Fullscreen Mode">
+              <i data-lucide="maximize-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Card Containment -->
+        <div class="preview-card-viewport" id="preview-viewport">
+          <div class="card-flipper-3d" id="preview-card-flipper">
+            <!-- CARD FRONT -->
+            <div class="card-canvas-element front-side" id="card-canvas-front">
+              <!-- Rendered template structure will overlay here dynamically -->
+              <div class="card-render-target" id="target-front-content"></div>
+              <!-- Glare Overlay -->
+              <div class="card-glare"></div>
+            </div>
+            <!-- CARD BACK -->
+            <div class="card-canvas-element back-side" id="card-canvas-back">
+              <div class="card-render-target" id="target-back-content"></div>
+              <!-- Glare Overlay -->
+              <div class="card-glare"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-flip-manual-trigger">
+          <button class="btn btn-secondary btn-ripple" id="btn-flip-card">
+            <i data-lucide="refresh-cw"></i> Flip Card (Back View)
+          </button>
+        </div>
+
+        <!-- Download Section -->
+        <div class="preview-download-box">
+          <h3>Download & Export Card</h3>
+          <div class="download-grid-actions">
+            <button class="btn btn-primary btn-ripple" id="btn-download-png">
+              <i data-lucide="image"></i> Download PNG
+            </button>
+            <button class="btn btn-secondary btn-ripple" id="btn-download-jpeg">
+              Download JPEG
+            </button>
+            <button class="btn btn-secondary btn-ripple" id="btn-download-pdf">
+              <i data-lucide="file-text"></i> Print PDF
+            </button>
+            <button class="btn btn-secondary btn-ripple" id="btn-download-svg">
+              Export SVG
+            </button>
+            <button class="btn btn-secondary w-100 span-2 btn-ripple" id="btn-download-vcard">
+              <i data-lucide="contact-2"></i> Download Contacts vCard (.vcf)
+            </button>
+          </div>
+        </div>
+
+        <!-- Share and Social Tools -->
+        <div class="preview-share-box">
+          <h3>Share Instantly</h3>
+          <div class="share-flex-actions">
+            <button class="btn btn-secondary btn-sm" id="btn-copy-card-link" title="Copy Card Web Link">
+              <i data-lucide="link"></i> Copy Link
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-copy-card-html" title="Copy Card HTML Snippet">
+              <i data-lucide="code"></i> Copy HTML
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-print-card" title="Direct Print">
+              <i data-lucide="printer"></i> Print Card
+            </button>
+            <button class="btn btn-primary btn-sm hidden" id="btn-web-share" title="Share via Device Apps">
+              <i data-lucide="share-2"></i> Share Card
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== DIALOGS & OVERLAYS ==================== -->
+  
+  <!-- Image Cropper/Repositioner Modal -->
+  <div class="modal-overlay hidden" id="modal-crop-image">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Reposition & Scale Image</h3>
+        <button class="btn-close-modal" id="btn-close-crop-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body cropper-body">
+        <div class="crop-viewport-container">
+          <div class="crop-circle-mask" id="crop-mask"></div>
+          <img id="crop-img-target" src="" alt="Image to reposition">
+        </div>
+        <div class="crop-slider-control">
+          <i data-lucide="minus"></i>
+          <input type="range" id="crop-zoom-slider" min="100" max="300" value="100">
+          <i data-lucide="plus"></i>
+        </div>
+        <p class="crop-hint">Drag the image inside the circle/frame to reposition.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-cancel-crop">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-crop">Apply Adjustments</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Help Modal -->
+  <div class="modal-overlay hidden" id="modal-shortcuts">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Keyboard Shortcuts</h3>
+        <button class="btn-close-modal" id="btn-close-shortcuts-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcuts-grid">
+          <div class="shortcut-row"><kbd>Ctrl</kbd> + <kbd>E</kbd> <span>Toggle Home / App Workspace</span></div>
+          <div class="shortcut-row"><kbd>Ctrl</kbd> + <kbd>Z</kbd> <span>Undo Last Setting Change</span></div>
+          <div class="shortcut-row"><kbd>Ctrl</kbd> + <kbd>Y</kbd> <span>Redo Last Setting Change</span></div>
+          <div class="shortcut-row"><kbd>Ctrl</kbd> + <kbd>S</kbd> <span>Save Current Card Draft</span></div>
+          <div class="shortcut-row"><kbd>Space</kbd> <span>Flip Card Preview Side</span></div>
+          <div class="shortcut-row"><kbd>Esc</kbd> <span>Close Modals / Reset Views</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btn-close-shortcuts-done">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Preview Overlay -->
+  <div class="fullscreen-overlay hidden" id="fullscreen-viewport-overlay">
+    <button class="fullscreen-close-btn" id="btn-close-fullscreen"><i data-lucide="x"></i></button>
+    <div class="fullscreen-content-holder" id="fullscreen-card-holder">
+      <!-- Clone of the card will display here dynamically -->
+    </div>
+  </div>
+
+  <!-- Signature Drawing Modal -->
+  <div class="modal-overlay hidden" id="modal-signature-pad">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>Draw Your Signature</h3>
+        <button class="btn-close-modal" id="btn-close-signature-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="signature-pad-wrapper">
+          <canvas id="signature-canvas" width="420" height="160"></canvas>
+          <p class="signature-pad-hint">Use your mouse or finger to sign below</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-clear-signature">Clear</button>
+        <button class="btn btn-secondary" id="btn-cancel-signature">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-signature">Save Signature</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Login Modal -->
+  <div class="modal-overlay hidden" id="modal-login">
+    <div class="modal-container" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Sign In to DigitalCard</h3>
+        <button class="btn-close-modal" id="btn-close-login-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-login">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 btn-ripple" style="margin-bottom: 12px;">Sign In with Email</button>
+          
+          <div style="text-align: center; color: var(--text-tertiary); font-size: 0.85rem; margin: 16px 0;">or</div>
+          
+          <button type="button" class="btn btn-secondary w-100" id="btn-google-login" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+            <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+              <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+              <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+              <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Alert Toast System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JS Logic -->
+  <script src="script.js"></script>
+</body>
+</html>

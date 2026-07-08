@@ -1,151 +1,44 @@
-# digital-business-card-# DigitalCard – Premium AI-Powered Business Card Generator
+# Premium Digital Business Card Generator
 
-A modern, responsive web application that enables users to create beautiful digital business cards with real-time preview, multiple templates, QR code generation, AI-powered enhancements, and export options. The application is designed with a premium SaaS-inspired interface and delivers a professional user experience across desktop, tablet, and mobile devices.
+A state-of-the-art Single Page Web Application (SPA) designed to build, customize, and export high-end, responsive digital business cards. Featuring a visual system inspired by premium SaaS brands like Stripe, Linear, Notion, Framer, and Canva.
 
-## Features
+## Key Features
 
-- Professional business card generator
-- Real-time live preview
-- Front and back card design
-- Multiple premium card templates
-- Profile photo, company logo, and signature upload
-- Social media links integration
-- Automatic QR code generation
-- AI-powered profile suggestions
-- Profile completion indicator
-- Custom colors, typography, and layouts
-- Dark and Light themes
-- Download as PNG
-- Download as JPEG
-- Export as SVG
-- Print as PDF
-- Export Contact as vCard (.vcf)
-- Copy shareable link
-- Print-ready business cards
-- Local storage for saved cards
-- Responsive design
-- Smooth animations and modern UI
+1. **Stunning SaaS Landing Page**: Designed with interactive floating mockups, fluid gradient spheres, testimonials, and FAQ structures.
+2. **20 Premium Templates**: Tailored for various styles and professions, including Luxury Gold, Minimal, Corporate, Cyberpunk, Developer console, Glassmorphism, and neon schemes.
+3. **Advanced Visual Customization**: Custom color pickers, linear gradients, rounded corners, card orientation (horizontal/vertical), letter spacing, card padding, and transparency.
+4. **Live 3D Preview Engine**: Dynamic front/back flip transitions and real-time cursor physics simulation with glare and shadow reflection layers.
+5. **Interactive Media Uploads**: Support for profile photo, company logo, and digital signature uploads with drag-and-drop support, scaling, and interactive reposition coordinates.
+6. **Smart QR Codes**: Customizable foreground/background colors, rounded modules, and centered profile photos. Can redirect to personal websites, portfolios, LinkedIn, direct WhatsApp, or raw vCard contacts.
+7. **Premium AI Utilities**:
+   - **AI Bio Generator**: Suggestions customized to user roles and company names.
+   - **Dominant Color Extractor**: JS color analyzer that scans logo uploads to extract brand accent colors.
+   - **WCAG Contrast Checker**: Real-time relative luminance analyzer checking contrast ratio compliance.
+   - **Print Quality Indicator**: Estimator score indicating DPI resolution outputs.
+8. **Export and Portability**: High-resolution print exports for PNG, JPEG, SVG, and vector-aligned PDF, alongside offline vCard (.vcf) profile files. Includes a celebratory confetti trigger upon export.
+9. **Local Registry Persistence**: Local storage autosaving, draft recovery, duplicate profile nodes, and import/export configurations as a JSON backup.
 
-## Built With
+---
 
-- HTML5
-- CSS3
-- JavaScript (ES6)
-- QRCode.js
-- html2canvas
-- jsPDF
-- Local Storage API
+## Keyboard Shortcuts
 
-## Project Structure
+The application includes built-in keyboard hotkeys to improve desktop workflow efficiency:
 
-```
-DigitalCard/
-│── index.html
-│── style.css
-│── script.js
-│── assets/
-│   ├── icons/
-│   ├── images/
-│   └── templates/
-│── README.md
-```
+| Key Binding | Action |
+|-------------|--------|
+| `Ctrl` + `E` | Switch between Home Landing Page and App Editor |
+| `Ctrl` + `Z` | Undo the last style or details customization |
+| `Ctrl` + `Y` | Redo the last undone customization |
+| `Ctrl` + `S` | Save current card draft in session |
+| `Space` | Flip the live card preview (Front <-> Back view) |
+| `Esc` | Close open dialog boxes, croppers, and fullscreens |
 
-## Installation
+---
 
-1. Clone the repository
+## Third-Party Libraries
 
-```bash
-git clone https://github.com/yourusername/digital-business-card-generator.git
-```
-
-2. Navigate to the project
-
-```bash
-cd digital-business-card-generator
-```
-
-3. Open the project
-
-Simply open `index.html` in your browser or run it using a local development server.
-
-Example:
-
-```bash
-npm install
-npm start
-```
-
-or
-
-```bash
-python -m http.server
-```
-
-## Usage
-
-1. Enter your personal and company details.
-2. Upload your profile photo, logo, and signature.
-3. Add social media links.
-4. Choose a card template.
-5. Customize colors, fonts, and layouts.
-6. Preview the card instantly.
-7. Download as PNG, JPEG, SVG, or PDF.
-8. Export your contact as a vCard.
-
-## Supported Export Formats
-
-- PNG
-- JPEG
-- SVG
-- PDF
-- vCard (.vcf)
-
-## Future Enhancements
-
-- Cloud synchronization
-- Firebase Authentication
-- User accounts
-- Shareable online business cards
-- NFC support
-- Analytics dashboard
-- AI branding recommendations
-- Team management
-- Multi-language support
-- Custom domain support
-
-## Browser Support
-
-- Google Chrome
-- Microsoft Edge
-- Mozilla Firefox
-- Safari
-- Opera
-
-## Performance
-
-- Fully responsive
-- Lightweight
-- Fast rendering
-- Optimized assets
-- Mobile-friendly
-- Accessibility-focused
-
-## Challenge Requirements
-
-✔ Name and profile image
-
-✔ Social media links
-
-✔ Multiple card templates
-
-✔ Download as Image
-
-✔ Download as PDF
-
-## Author
-
-Arvind
-
-## License
-
-This project is developed for the COSC HackWeek 2026 Frontend Challenge and is intended for educational and demonstration purposes.
+* **Lucide Icons**: Modern and lightweight UI iconography.
+* **html2canvas**: High-fidelity DOM to canvas rendering for image exports.
+* **jsPDF**: Vector-aligned print PDF generation.
+* **QRious**: Lightweight, fast canvas-based QR code generator.
+* **Canvas Confetti**: Celebratory animation effects.
